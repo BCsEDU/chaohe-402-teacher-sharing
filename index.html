@@ -46,6 +46,7 @@ html, body {
   padding: 0;
   width: 100%;
   height: 100%;
+  height: 100dvh;
   overflow: hidden;
   background: var(--desk);
   background-image: radial-gradient(circle at 20% 10%, rgba(244, 185, 59, 0.14), transparent 46%),
@@ -57,6 +58,11 @@ html, body {
   user-select: none;
 }
 
+button, a, .part-card, .end-qr-card, .qr-pedestal, .grid-card {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
 /* Viewport & 16:9 Stage */
 .viewport {
   position: fixed;
@@ -66,10 +72,12 @@ html, body {
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  touch-action: pan-y;
 }
 .stage-wrap {
   width: 1280px;
   height: 720px;
+  flex-shrink: 0;
   position: relative;
   transform-origin: center center;
   background: var(--cream);
@@ -156,174 +164,16 @@ html, body {
 .tape.top-left { top: -10px; left: 26px; transform: rotate(-6deg); }
 .tape.top-right { top: -10px; right: 26px; transform: rotate(5deg); }
 
-/* Paper-Cut Keyframe Animations */
-@keyframes floatY {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-9px); }
+/* Slide Paper-Cut Transition (HTML layer only; SVG animations run via rAF) */
+@keyframes slideInPaper {
+  from { opacity: 0.72; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-@keyframes floatYSlow {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-6px); }
-}
-@keyframes driftX {
-  0%, 100% { transform: translateX(0px); }
-  50% { transform: translateX(16px); }
-}
-@keyframes driftXAlt {
-  0%, 100% { transform: translateX(0px); }
-  50% { transform: translateX(-14px); }
-}
-@keyframes spinSlow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-@keyframes sway {
-  0%, 100% { transform: rotate(-4deg); }
-  50% { transform: rotate(5deg); }
-}
-@keyframes swayWide {
-  0%, 100% { transform: rotate(-8deg); }
-  50% { transform: rotate(8deg); }
-}
-@keyframes planeGlide {
-  0%, 100% { transform: translate(0px, 0px) rotate(-6deg); }
-  45% { transform: translate(26px, -16px) rotate(-14deg); }
-  75% { transform: translate(12px, -4px) rotate(-2deg); }
-}
-@keyframes scissorTop {
-  0%, 100% { transform: rotate(-10deg); }
-  50% { transform: rotate(-28deg); }
-}
-@keyframes scissorBottom {
-  0%, 100% { transform: rotate(10deg); }
-  50% { transform: rotate(28deg); }
-}
-@keyframes popTriA {
-  0%, 100% { transform: translate(0px, 0px) rotate(-8deg) scale(1); }
-  50% { transform: translate(14px, -18px) rotate(12deg) scale(1.08); }
-}
-@keyframes popTriB {
-  0%, 100% { transform: translate(0px, 0px) rotate(10deg) scale(1); }
-  50% { transform: translate(22px, 10px) rotate(-10deg) scale(1.06); }
-}
-@keyframes triRotateOverlap {
-  0%, 14% { transform: translate(0px, 0px) rotate(0deg); }
-  44%, 76% { transform: translate(-272px, 0px) rotate(90deg); }
-  94%, 100% { transform: translate(0px, 0px) rotate(0deg); }
-}
-@keyframes starPop {
-  0%, 36% { transform: scale(0.35) rotate(0deg); opacity: 0.15; }
-  48%, 72% { transform: scale(1.1) rotate(18deg); opacity: 1; }
-  88%, 100% { transform: scale(0.35) rotate(0deg); opacity: 0.15; }
-}
-@keyframes flipMirrorL {
-  0%, 100% { transform: scaleX(1) translateY(0px); }
-  50% { transform: scaleX(0.92) translateY(-4px); }
-}
-@keyframes flipMirrorR {
-  0%, 18% { transform: scaleX(1); }
-  48%, 68% { transform: scaleX(-1); }
-  92%, 100% { transform: scaleX(1); }
-}
-@keyframes twinkle {
-  0%, 100% { transform: scale(0.85) rotate(0deg); opacity: 0.78; }
-  50% { transform: scale(1.18) rotate(20deg); opacity: 1; }
-}
-@keyframes pencilWrite {
-  0%, 100% { transform: translate(0px, 0px) rotate(-18deg); }
-  25% { transform: translate(18px, -2px) rotate(-10deg); }
-  50% { transform: translate(34px, 0px) rotate(-20deg); }
-  75% { transform: translate(16px, 4px) rotate(-12deg); }
-}
-@keyframes bubbleBob {
-  0%, 100% { transform: translateY(0px) scale(1); }
-  50% { transform: translateY(-7px) scale(1.06); }
-}
-@keyframes planeSend {
-  0% { transform: translate(-6px, 6px) rotate(-10deg) scale(0.95); }
-  45% { transform: translate(34px, -16px) rotate(-18deg) scale(1.05); }
-  75% { transform: translate(56px, -4px) rotate(-2deg) scale(0.96); }
-  100% { transform: translate(-6px, 6px) rotate(-10deg) scale(0.95); }
-}
-@keyframes checkPulse {
-  0%, 42% { transform: scale(0.96); }
-  62%, 82% { transform: scale(1.08); }
-  100% { transform: scale(0.96); }
-}
-@keyframes petalFall {
-  0%, 100% { transform: translate(0px, -4px) rotate(-12deg); }
-  50% { transform: translate(10px, 14px) rotate(28deg); }
-}
-@keyframes earFlap {
-  0%, 100% { transform: rotate(0deg); }
-  35% { transform: rotate(-16deg); }
-  68% { transform: rotate(6deg); }
-}
-@keyframes flipCard180 {
-  0%, 38% { transform: scaleX(1); }
-  48% { transform: scaleX(0.08); }
-  58%, 88% { transform: scaleX(1); }
-  96%, 100% { transform: scaleX(1); }
-}
-@keyframes rainShow {
-  0%, 46% { opacity: 1; }
-  50%, 94% { opacity: 0; }
-  100% { opacity: 1; }
-}
-@keyframes rainbowShow {
-  0%, 46% { opacity: 0; }
-  50%, 94% { opacity: 1; }
-  100% { opacity: 0; }
-}
-@keyframes seesawRock {
-  0%, 100% { transform: rotate(-6deg); }
-  50% { transform: rotate(4deg); }
-}
-@keyframes balloonRise {
-  0%, 100% { transform: translateY(0px) rotate(-2deg); }
-  50% { transform: translateY(-18px) rotate(3deg); }
-}
-@keyframes buntingSway {
-  0%, 100% { transform: rotate(-1.6deg); }
-  50% { transform: rotate(1.6deg); }
+body:not(.anim-off) .slide.active .slide-inner {
+  animation: slideInPaper 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.anim-float { animation: floatY 3.8s ease-in-out infinite; }
-.anim-float-slow { animation: floatYSlow 4.8s ease-in-out infinite; }
-.anim-drift { animation: driftX 6.4s ease-in-out infinite; }
-.anim-drift-alt { animation: driftXAlt 7.2s ease-in-out infinite; }
-.anim-spin { animation: spinSlow 16s linear infinite; transform-box: fill-box; transform-origin: center; }
-.anim-spin-rev { animation: spinSlow 22s linear infinite reverse; transform-box: fill-box; transform-origin: center; }
-.anim-sway { animation: sway 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom; }
-.anim-sway-top { animation: sway 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center top; }
-.anim-sway-wide { animation: swayWide 3.1s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.anim-plane { animation: planeGlide 4.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.anim-scissor-top { animation: scissorTop 1.7s ease-in-out infinite; transform-origin: 96px 108px; }
-.anim-scissor-bot { animation: scissorBottom 1.7s ease-in-out infinite; transform-origin: 96px 108px; }
-.anim-pop-a { animation: popTriA 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.anim-pop-b { animation: popTriB 3.1s ease-in-out infinite 0.5s; transform-box: fill-box; transform-origin: center; }
-.anim-tri-overlap { animation: triRotateOverlap 5.4s cubic-bezier(0.45, 0.05, 0.35, 1) infinite; transform-origin: 308px 192px; }
-.anim-star-pop { animation: starPop 5.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.anim-mirror-l { animation: flipMirrorL 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.anim-mirror-r { animation: flipMirrorR 4.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.anim-twinkle { animation: twinkle 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.anim-twinkle-d { animation: twinkle 2.4s ease-in-out infinite 0.9s; transform-box: fill-box; transform-origin: center; }
-.anim-pencil { animation: pencilWrite 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 20% 85%; }
-.anim-bubble { animation: bubbleBob 3.1s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.anim-bubble-d { animation: bubbleBob 3.1s ease-in-out infinite 1.0s; transform-box: fill-box; transform-origin: center; }
-.anim-plane-send { animation: planeSend 3.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.anim-check-pulse { animation: checkPulse 3.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.anim-petal { animation: petalFall 3.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.anim-ear { animation: earFlap 2.6s ease-in-out infinite; transform-origin: 84px 92px; }
-.anim-flip-card { animation: flipCard180 4.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.anim-rain { animation: rainShow 4.8s ease-in-out infinite; }
-.anim-rainbow { animation: rainbowShow 4.8s ease-in-out infinite; }
-.anim-seesaw { animation: seesawRock 4.4s ease-in-out infinite; transform-origin: 154px 154px; }
-.anim-balloon { animation: balloonRise 4.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.anim-balloon-d { animation: balloonRise 5.4s ease-in-out infinite 1.2s; transform-box: fill-box; transform-origin: center; }
-.anim-bunting { animation: buntingSway 4.2s ease-in-out infinite; transform-origin: 640px 0px; }
-
-/* Paper shadow utility inside SVG */
+/* Paper shadow utility inside static non-animated SVG layers only */
 .cut-shadow { filter: drop-shadow(0 5px 0 rgba(30, 22, 18, 0.14)); }
 .cut-shadow-sm { filter: drop-shadow(0 3px 0 rgba(30, 22, 18, 0.12)); }
 
@@ -924,8 +774,18 @@ body.show-notes .notes-bar { display: block; }
   font-size: 13px;
   font-weight: 800;
   color: #FFFFFF;
-  min-width: 60px;
+  min-width: 62px;
   text-align: center;
+  border: 1.5px solid transparent;
+  background: transparent;
+  border-radius: 999px;
+  padding: 5px 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.slide-counter:hover {
+  background: rgba(255, 248, 236, 0.16);
+  border-color: rgba(255, 248, 236, 0.34);
 }
 .jump-tab {
   border: 0;
@@ -981,7 +841,7 @@ body.show-notes .notes-bar { display: block; }
 
 .preview-dialog {
   width: min(1440px, 96vw);
-  height: min(920px, 94vh);
+  height: min(920px, 94dvh);
   background: var(--paper);
   border: 3px solid var(--ink);
   border-radius: 20px;
@@ -1071,8 +931,8 @@ body.show-notes .notes-bar { display: block; }
 .qr-dialog h3 { margin: 0 0 6px; font-size: 26px; font-weight: 900; color: var(--ink); }
 .qr-dialog p { margin: 0 0 18px; font-size: 16px; font-weight: 700; color: var(--ink-brown); }
 .qr-zoom-box {
-  width: 356px;
-  height: 356px;
+  width: min(356px, 76vw);
+  height: min(356px, 76vw);
   margin: 0 auto 14px;
   padding: 12px;
   border-radius: 20px;
@@ -1148,16 +1008,147 @@ body.show-notes .notes-bar { display: block; }
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-@media (prefers-reduced-motion: reduce) {
-  .slide *, .paper-deco * {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
+/* Slide 10 layered SVG helpers */
+.paper-deco svg.bunting-svg {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: auto;
+  width: 100%;
+  height: 140px;
+}
+.paper-deco svg.balloons-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* iPad & Touch Controls */
+@media (pointer: coarse), (max-width: 1194px) {
+  :root {
+    --bar-h: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+  .dock {
+    padding: 0 max(14px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(14px, env(safe-area-inset-left, 0px));
+    gap: 8px;
+  }
+  .d-btn, .slide-counter, .jump-tab, .timer-pill button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+  .d-btn { padding: 6px 14px; }
+  .jump-tab { padding: 6px 10px; font-size: 13px; }
+  .timer-pill button { padding: 6px 10px; font-size: 13.5px; }
+  .m-btn { min-height: 40px; display: inline-flex; align-items: center; }
+}
+
+@media (max-width: 959px) {
+  .dock-center { display: none; }
+  .grid-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* iPad Portrait — Native Scrollable Single-Column Cards */
+@media (orientation: portrait) and (max-width: 1024px) {
+  .viewport {
+    align-items: stretch;
+    justify-content: flex-start;
+  }
+  .stage-wrap {
+    width: 100%;
+    height: 100%;
+    flex-shrink: 1;
+    transform: none !important;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .slide {
+    width: 100%;
+    height: 100%;
+    padding: calc(20px + env(safe-area-inset-top, 0px)) 24px 36px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .slide-inner {
+    flex: none;
+    min-height: 100%;
+    padding-bottom: 32px;
+    justify-content: flex-start !important;
+  }
+  .paper-deco svg.hills-svg {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: var(--bar-h);
+    height: 190px;
+    width: 100%;
+  }
+  .paper-deco svg.bunting-svg {
+    top: 0;
+    bottom: auto;
+    height: 82px;
+    width: 100%;
+  }
+  .paper-deco svg.balloons-svg {
+    display: none;
+  }
+  .cover-layout,
+  .div-head-row,
+  .content-split {
+    grid-template-columns: 1fr !important;
+    gap: 20px;
+    padding-right: 0;
+  }
+  .div-head-row { margin-bottom: 20px; }
+  .div-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .cover-title { font-size: 46px; }
+  .cover-sub { font-size: 20px; margin-bottom: 22px; }
+  .div-h { font-size: 38px !important; }
+  .div-sub { font-size: 19px !important; }
+  .slide-h { font-size: 34px; margin-bottom: 14px; }
+  .cover-art-box,
+  .div-art-card {
+    transform: none !important;
+    max-width: 440px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .right-card {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  .pill-cta { min-height: 50px; }
+  .end-center {
+    padding-top: 112px;
+    justify-content: flex-start;
+  }
+  .end-title { font-size: 40px; margin-bottom: 24px; }
+  .end-qr-card { width: min(460px, 100%); padding: 26px 26px 22px; }
+  .end-qr-white { width: 256px; height: 256px; }
+  .notes-bar {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: calc(var(--bar-h) + 10px);
+    max-height: 36dvh;
   }
 }
 
-@media (max-width: 1120px) {
-  .dock-center { display: none; }
-  .grid-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (orientation: portrait) and (max-width: 639px) {
+  .cover-cards { grid-template-columns: 1fr; }
+  .slide { padding: calc(16px + env(safe-area-inset-top, 0px)) 16px 28px; }
+  .cover-title { font-size: 38px; }
+  .div-h { font-size: 32px !important; }
+  .slide-h { font-size: 28px; }
+  .end-title { font-size: 30px; }
+  .d-btn { padding: 6px 10px; font-size: 13px; }
 }
 
 @media print {
@@ -1189,7 +1180,7 @@ body.show-notes .notes-bar { display: block; }
   <div class="dock-progress" id="dockProgress"></div>
   <div class="dock-left">
     <button class="d-btn" id="btnPrev" type="button" title="上一頁 (←)">‹ 上一頁</button>
-    <span class="slide-counter" id="slideCounter">01 / 10</span>
+    <button class="slide-counter" id="slideCounterBtn" type="button" title="點擊開啟投影片總覽">01 / 10</button>
     <button class="d-btn" id="btnNext" type="button" title="下一頁 (→ / 空白鍵)">下一頁 ›</button>
   </div>
 
@@ -1206,6 +1197,7 @@ body.show-notes .notes-bar { display: block; }
       <button id="timerToggle" type="button">15:00</button>
       <button id="timerReset" type="button" title="重設">↺</button>
     </div>
+    <button class="d-btn on" id="btnAnim" type="button" title="切換剪紙動畫">動畫</button>
     <button class="d-btn" id="btnNotes" type="button" title="講者提示 (N)">提示</button>
     <button class="d-btn" id="btnMode" type="button" title="切換本機／線上模式">本機優先</button>
     <button class="d-btn" id="btnGrid" type="button" title="總覽 (G)">總覽</button>
@@ -1313,7 +1305,7 @@ body.show-notes .notes-bar { display: block; }
   function hillsDeco(backColor, frontColor, sideDotColor) {
     return `
       <div class="paper-deco" aria-hidden="true">
-        <svg viewBox="0 0 1280 720" preserveAspectRatio="none">
+        <svg class="hills-svg" viewBox="0 0 1280 720" preserveAspectRatio="none">
           <path d="M0 635 Q 240 575, 520 635 T 1060 618 T 1280 638 L1280 720 L0 720 Z" fill="${backColor}"/>
           <path d="M0 668 Q 300 624, 620 676 T 1280 652 L1280 720 L0 720 Z" fill="${frontColor}"/>
           <circle cx="1220" cy="70" r="54" fill="${sideDotColor}" opacity="0.22"/>
@@ -1322,14 +1314,14 @@ body.show-notes .notes-bar { display: block; }
       </div>`;
   }
 
-  // ===== 10 Unique Content-Matched Animated Paper-Cut SVGs =====
+  // ===== 10 Unique Content-Matched Animated Paper-Cut SVGs (driven by rAF) =====
   const VISUALS = {
     // Slide 01: Classroom Sky Paper-Cut Scene
     coverScene: `
       <svg viewBox="0 0 420 350" aria-hidden="true">
         <rect x="6" y="6" width="408" height="338" rx="20" fill="#E3F2FF" stroke="#1E1612" stroke-width="3"/>
         <!-- Spinning paper sun -->
-        <g class="anim-spin" style="transform-origin:332px 76px">
+        <g data-anim="spin" data-pivot="332,76" data-speed="24">
           <polygon points="332,20 344,44 370,38 364,64 388,76 364,88 370,114 344,108 332,132 320,108 294,114 300,88 276,76 300,64 294,38 320,44" fill="#F4B93B" stroke="#1E1612" stroke-width="2.5" stroke-linejoin="round"/>
         </g>
         <circle cx="332" cy="76" r="24" fill="#FFE07D" stroke="#1E1612" stroke-width="2.5"/>
@@ -1338,10 +1330,10 @@ body.show-notes .notes-bar { display: block; }
         <path d="M324 83 Q332 90 340 83" fill="none" stroke="#1E1612" stroke-width="2.5" stroke-linecap="round"/>
 
         <!-- Drifting paper clouds -->
-        <g class="anim-drift cut-shadow-sm">
+        <g data-anim="drift" data-amp="14" data-dur="6.2">
           <path d="M48 92 C48 76, 62 66, 78 68 C84 52, 108 48, 122 62 C138 60, 152 72, 150 92 Z" fill="#FFFFFF" stroke="#1E1612" stroke-width="2.5" stroke-linejoin="round"/>
         </g>
-        <g class="anim-drift-alt cut-shadow-sm">
+        <g data-anim="drift" data-amp="-12" data-dur="7.0">
           <path d="M210 132 C210 120, 220 112, 232 114 C238 102, 256 100, 266 112 C278 110, 288 118, 286 132 Z" fill="#FFFFFF" stroke="#1E1612" stroke-width="2.2" stroke-linejoin="round"/>
         </g>
 
@@ -1350,7 +1342,7 @@ body.show-notes .notes-bar { display: block; }
         <path d="M6 286 Q140 246, 268 292 T414 268 L414 344 L6 344 Z" fill="#2A9D6F" stroke="#1E1612" stroke-width="2.5"/>
 
         <!-- Swaying paper triangle cutout (Math!) -->
-        <g class="anim-sway cut-shadow">
+        <g data-anim="sway" data-pivot="115,274" data-amp="4.5" data-dur="3.4">
           <polygon points="78,274 78,158 188,274" fill="#1D70D6" stroke="#1E1612" stroke-width="3" stroke-linejoin="round"/>
           <circle cx="78" cy="158" r="8" fill="#D9534F" stroke="#1E1612" stroke-width="2"/>
           <circle cx="78" cy="274" r="8" fill="#F4B93B" stroke="#1E1612" stroke-width="2"/>
@@ -1358,7 +1350,7 @@ body.show-notes .notes-bar { display: block; }
         </g>
 
         <!-- Swaying paper pencil (Essay!) -->
-        <g class="anim-sway-wide cut-shadow">
+        <g data-anim="sway" data-pivot="274,218" data-amp="8" data-dur="3.1">
           <g transform="translate(274,218) rotate(22)">
             <rect x="-15" y="-56" width="30" height="82" rx="4" fill="#F4B93B" stroke="#1E1612" stroke-width="2.5"/>
             <rect x="-15" y="-68" width="30" height="16" rx="4" fill="#FF9E8A" stroke="#1E1612" stroke-width="2.5"/>
@@ -1368,13 +1360,13 @@ body.show-notes .notes-bar { display: block; }
         </g>
 
         <!-- Gliding paper plane -->
-        <g class="anim-plane cut-shadow-sm">
+        <g data-anim="plane" data-pivot="190,124" data-dur="4.4">
           <polygon points="158,124 228,96 184,150" fill="#FFFFFF" stroke="#1E1612" stroke-width="2.5" stroke-linejoin="round"/>
           <polygon points="184,150 228,96 178,136" fill="#D9534F" stroke="#1E1612" stroke-width="2" stroke-linejoin="round"/>
         </g>
 
         <!-- Little paper notebook -->
-        <g class="anim-float-slow cut-shadow-sm">
+        <g data-anim="float" data-amp="6" data-dur="4.2">
           <rect x="200" y="256" width="76" height="54" rx="6" fill="#FFFFFF" stroke="#1E1612" stroke-width="2.5"/>
           <line x1="238" y1="256" x2="238" y2="310" stroke="#1E1612" stroke-width="2.2"/>
           <line x1="210" y1="274" x2="229" y2="274" stroke="#E86F35" stroke-width="3" stroke-linecap="round"/>
@@ -1389,28 +1381,28 @@ body.show-notes .notes-bar { display: block; }
       <svg viewBox="0 0 320 220" aria-hidden="true">
         <rect x="8" y="8" width="304" height="204" rx="18" fill="#EAF4FF" stroke="#1E1612" stroke-width="2.5" stroke-dasharray="7 6"/>
         <!-- Popped triangles flying out -->
-        <g class="anim-pop-a cut-shadow-sm">
+        <g data-anim="popA" data-pivot="233,74">
           <polygon points="196,86 244,32 260,104" fill="#1D70D6" stroke="#1E1612" stroke-width="2.5" stroke-linejoin="round"/>
           <circle cx="244" cy="32" r="5" fill="#F4B93B" stroke="#1E1612" stroke-width="1.5"/>
         </g>
-        <g class="anim-pop-b cut-shadow-sm">
+        <g data-anim="popB" data-pivot="255,162">
           <polygon points="212,174 268,128 286,184" fill="#E86F35" stroke="#1E1612" stroke-width="2.5" stroke-linejoin="round"/>
           <circle cx="268" cy="128" r="5" fill="#FFFFFF" stroke="#1E1612" stroke-width="1.5"/>
         </g>
         <!-- Paper confetti star -->
-        <g class="anim-twinkle">
+        <g data-anim="twinkle" data-pivot="170,51">
           <polygon points="172,34 176,46 188,48 178,56 180,68 170,60 158,66 162,54 154,46 166,46" fill="#F4B93B" stroke="#1E1612" stroke-width="2" stroke-linejoin="round"/>
         </g>
         <!-- Animated Scissors -->
-        <g class="cut-shadow">
-          <g class="anim-scissor-top">
+        <g>
+          <g data-anim="scissorTop" data-pivot="96,108">
             <path d="M96 108 L184 96 L186 108 L96 116 Z" fill="#FFFFFF" stroke="#1E1612" stroke-width="2.5" stroke-linejoin="round"/>
             <line x1="68" y1="78" x2="98" y2="108" stroke="#1E1612" stroke-width="8" stroke-linecap="round"/>
             <line x1="68" y1="78" x2="98" y2="108" stroke="#D9534F" stroke-width="4" stroke-linecap="round"/>
             <circle cx="58" cy="68" r="22" fill="none" stroke="#1E1612" stroke-width="8"/>
             <circle cx="58" cy="68" r="22" fill="none" stroke="#D9534F" stroke-width="4"/>
           </g>
-          <g class="anim-scissor-bot">
+          <g data-anim="scissorBot" data-pivot="96,108">
             <path d="M96 108 L186 106 L184 118 L96 100 Z" fill="#E8F3FF" stroke="#1E1612" stroke-width="2.5" stroke-linejoin="round"/>
             <line x1="68" y1="138" x2="98" y2="108" stroke="#1E1612" stroke-width="8" stroke-linecap="round"/>
             <line x1="68" y1="138" x2="98" y2="108" stroke="#D9534F" stroke-width="4" stroke-linecap="round"/>
@@ -1426,26 +1418,32 @@ body.show-notes .notes-bar { display: block; }
       caption: '旋轉 90° 疊合 · 看清頂點、邊、角',
       svg: `<svg viewBox="0 0 340 236" aria-hidden="true">
         <rect x="8" y="8" width="324" height="220" rx="18" fill="#FFF8EC" stroke="#1E1612" stroke-width="2.5"/>
-        <!-- Fixed dashed template triangle -->
-        <g transform="translate(0,0)">
-          <polygon points="44,196 44,74 164,196" fill="#E8F3FF" stroke="#1D70D6" stroke-width="3.5" stroke-dasharray="9 6" stroke-linejoin="round"/>
-          <circle cx="44" cy="74" r="7" fill="#FFFFFF" stroke="#D9534F" stroke-width="2.5"/>
-          <circle cx="44" cy="196" r="7" fill="#FFFFFF" stroke="#F4B93B" stroke-width="2.5"/>
-          <circle cx="164" cy="196" r="7" fill="#FFFFFF" stroke="#2A9D6F" stroke-width="2.5"/>
-          <text x="104" y="216" text-anchor="middle" font-size="13" font-weight="800" fill="#1555A6">底圖（固定）</text>
+        <!-- Fixed dashed congruent right triangle template -->
+        <polygon points="36,192 36,72 156,192" fill="#E8F3FF" stroke="#1D70D6" stroke-width="3.5" stroke-dasharray="9 6" stroke-linejoin="round"/>
+        <circle cx="36" cy="72" r="7" fill="#FFFFFF" stroke="#D9534F" stroke-width="2.5"/>
+        <circle cx="36" cy="192" r="7" fill="#FFFFFF" stroke="#F4B93B" stroke-width="2.5"/>
+        <circle cx="156" cy="192" r="7" fill="#FFFFFF" stroke="#2A9D6F" stroke-width="2.5"/>
+        <text x="96" y="214" text-anchor="middle" font-size="13" font-weight="900" fill="#1555A6">底圖（固定）</text>
+        <!-- Curved rotation arrow from right triangle to template -->
+        <path d="M238 66 C214 34, 154 28, 118 52" fill="none" stroke="#E86F35" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="6 5"/>
+        <polygon points="108,58 124,57 116,44" fill="#E86F35"/>
+        <rect x="150" y="16" width="56" height="24" rx="12" fill="#E86F35" stroke="#1E1612" stroke-width="2"/>
+        <text x="178" y="33" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">90°</text>
+        <!-- Animated rotating triangle: exact same legs (120, 120); rotate(+90°) around (308,192) then translate(-272,0) lands pixel-perfect on template! -->
+        <g data-anim="triOverlap" data-pivot="308,192">
+          <polygon points="188,192 308,192 308,72" fill="#1D70D6" fill-opacity="0.88" stroke="#1E1612" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="188" cy="192" r="7.5" fill="#D9534F" stroke="#1E1612" stroke-width="2"/>
+          <circle cx="308" cy="192" r="7.5" fill="#F4B93B" stroke="#1E1612" stroke-width="2"/>
+          <circle cx="308" cy="72" r="7.5" fill="#6CE0AE" stroke="#1E1612" stroke-width="2"/>
         </g>
-        <!-- Rotation guide arrow -->
-        <path d="M126 56 C168 30, 212 36, 224 68" fill="none" stroke="#E86F35" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="6 5"/>
-        <polygon points="228,78 214,67 232,61" fill="#E86F35"/>
-        <rect x="150" y="18" width="54" height="24" rx="12" fill="#E86F35" stroke="#1E1612" stroke-width="2"/>
-        <text x="177" y="35" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">90°</text>
-        <!-- Animated rotating & overlapping blue triangle -->
-        <g class="anim-tri-overlap cut-shadow">
-          <polygon points="184,128 306,128 184,248" transform="translate(0,-30) scale(0.98) translate(0,-66)" fill="#1D70D6" fill-opacity="0.88" stroke="#1E1612" stroke-width="3" stroke-linejoin="round"/>
-          <!-- Wait: keep exact congruent legs (122x120) matching template -->
-          <circle cx="184" cy="34" r="0" fill="none"/>
+        <text x="248" y="214" text-anchor="middle" font-size="13" font-weight="900" fill="#1E1612">移動三角形</text>
+        <!-- Golden paper stars pop when overlapped -->
+        <g data-anim="starPop" data-pivot="118,102" opacity="0.2">
+          <polygon points="118,86 122,96 134,98 124,106 126,118 116,110 106,116 110,104 102,96 112,96" fill="#F4B93B" stroke="#1E1612" stroke-width="1.8" stroke-linejoin="round"/>
         </g>
-        <!-- Hidden above? Replace cleanly with exact congruent triangle below -->
+        <g data-anim="starPop" data-pivot="59,62" opacity="0.2">
+          <polygon points="58,52 61,59 69,60 63,65 64,73 58,68 51,72 54,64 49,59 55,59" fill="#E86F35" stroke="#1E1612" stroke-width="1.5" stroke-linejoin="round"/>
+        </g>
       </svg>`
     },
 
@@ -1453,16 +1451,16 @@ body.show-notes .notes-bar { display: block; }
     mirrorMini: `
       <svg viewBox="0 0 124 46" aria-hidden="true">
         <line x1="62" y1="5" x2="62" y2="41" stroke="#1E1612" stroke-width="2" stroke-dasharray="4 3"/>
-        <g class="anim-mirror-l">
+        <g data-anim="mirrorL" data-pivot="35,24">
           <polygon points="18,38 52,38 52,10" fill="#1D70D6" stroke="#1E1612" stroke-width="2" stroke-linejoin="round"/>
         </g>
-        <g class="anim-mirror-r">
+        <g data-anim="mirrorR" data-pivot="89,24">
           <polygon points="72,38 106,38 72,10" fill="#E86F35" stroke="#1E1612" stroke-width="2" stroke-linejoin="round"/>
         </g>
-        <g class="anim-twinkle">
+        <g data-anim="twinkle" data-pivot="114,10">
           <circle cx="114" cy="10" r="4" fill="#F4B93B" stroke="#1E1612" stroke-width="1.2"/>
         </g>
-        <g class="anim-twinkle-d">
+        <g data-anim="twinkle" data-pivot="10,12" data-phase="1.1">
           <circle cx="10" cy="12" r="3.5" fill="#F4B93B" stroke="#1E1612" stroke-width="1.2"/>
         </g>
       </svg>`,
@@ -1471,34 +1469,32 @@ body.show-notes .notes-bar { display: block; }
     notebookEssay: `
       <svg viewBox="0 0 320 220" aria-hidden="true">
         <rect x="8" y="8" width="304" height="204" rx="18" fill="#FFF0EC" stroke="#1E1612" stroke-width="2.5" stroke-dasharray="7 6"/>
-        <!-- Open notebook -->
+        <!-- Open notebook (static) -->
         <g class="cut-shadow">
           <rect x="44" y="64" width="114" height="128" rx="10" fill="#FFFFFF" stroke="#1E1612" stroke-width="3"/>
           <rect x="158" y="64" width="114" height="128" rx="10" fill="#FFFDF6" stroke="#1E1612" stroke-width="3"/>
           <line x1="158" y1="64" x2="158" y2="192" stroke="#1E1612" stroke-width="3"/>
-          <!-- Lines left -->
           <line x1="62" y1="92" x2="140" y2="92" stroke="#D9534F" stroke-width="5" stroke-linecap="round"/>
           <line x1="62" y1="114" x2="132" y2="114" stroke="#E86F35" stroke-width="5" stroke-linecap="round"/>
           <line x1="62" y1="136" x2="140" y2="136" stroke="#2A9D6F" stroke-width="5" stroke-linecap="round"/>
           <line x1="62" y1="158" x2="116" y2="158" stroke="#1D70D6" stroke-width="5" stroke-linecap="round"/>
-          <!-- Lines right -->
           <line x1="176" y1="92" x2="252" y2="92" stroke="#1D70D6" stroke-width="5" stroke-linecap="round"/>
           <line x1="176" y1="114" x2="238" y2="114" stroke="#D9534F" stroke-width="5" stroke-linecap="round"/>
           <line x1="176" y1="136" x2="246" y2="136" stroke="#F4B93B" stroke-width="5" stroke-linecap="round"/>
         </g>
         <!-- Popping speech bubbles -->
-        <g class="anim-bubble cut-shadow-sm">
+        <g data-anim="bubble" data-pivot="90,38">
           <rect x="52" y="20" width="76" height="32" rx="16" fill="#2A9D6F" stroke="#1E1612" stroke-width="2.5"/>
           <polygon points="82,52 94,52 84,62" fill="#2A9D6F" stroke="#1E1612" stroke-width="2"/>
           <text x="90" y="42" text-anchor="middle" font-size="14" font-weight="900" fill="#FFFFFF">寫得好!</text>
         </g>
-        <g class="anim-bubble-d cut-shadow-sm">
+        <g data-anim="bubble" data-pivot="237,36" data-phase="1.4">
           <rect x="192" y="18" width="90" height="32" rx="16" fill="#F4B93B" stroke="#1E1612" stroke-width="2.5"/>
           <polygon points="222,50 234,50 220,60" fill="#F4B93B" stroke="#1E1612" stroke-width="2"/>
           <text x="237" y="40" text-anchor="middle" font-size="14" font-weight="900" fill="#1E1612">加個細節</text>
         </g>
         <!-- Swaying writing pencil -->
-        <g class="anim-pencil cut-shadow">
+        <g data-anim="pencil" data-pivot="216,168">
           <g transform="translate(216,148)">
             <rect x="-10" y="-64" width="20" height="62" rx="3" fill="#F4B93B" stroke="#1E1612" stroke-width="2.5"/>
             <rect x="-10" y="-74" width="20" height="12" rx="3" fill="#FF9E8A" stroke="#1E1612" stroke-width="2.5"/>
@@ -1515,7 +1511,7 @@ body.show-notes .notes-bar { display: block; }
         <rect x="8" y="8" width="324" height="220" rx="18" fill="#FFF8EC" stroke="#1E1612" stroke-width="2.5"/>
         <!-- Track line -->
         <path d="M90 124 Q168 58, 250 124" fill="none" stroke="#D9534F" stroke-width="3" stroke-dasharray="7 6"/>
-        <!-- Left card: Paragraph -->
+        <!-- Left card: Paragraph (static) -->
         <g class="cut-shadow-sm">
           <rect x="24" y="88" width="84" height="96" rx="12" fill="#FFFFFF" stroke="#1E1612" stroke-width="2.5"/>
           <rect x="34" y="98" width="64" height="14" rx="7" fill="#E86F35"/>
@@ -1526,7 +1522,7 @@ body.show-notes .notes-bar { display: block; }
         </g>
         <!-- Center: Spinning 4-point Gemini AI star -->
         <g transform="translate(170,118)">
-          <g class="anim-spin">
+          <g data-anim="spin" data-pivot="0,0" data-speed="30">
             <path d="M0,-44 Q6,-6 44,0 Q6,6 0,44 Q-6,6 -44,0 Q-6,-6 0,-44 Z" fill="#1D70D6" stroke="#1E1612" stroke-width="2.5" stroke-linejoin="round"/>
           </g>
           <text x="0" y="6" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">AI</text>
@@ -1534,17 +1530,17 @@ body.show-notes .notes-bar { display: block; }
         <text x="170" y="204" text-anchor="middle" font-size="14" font-weight="900" fill="#1555A6">Gemini 批改</text>
 
         <!-- Flying paper plane -->
-        <g class="anim-plane-send cut-shadow-sm">
+        <g data-anim="planeSend" data-pivot="104,82">
           <polygon points="88,82 126,64 104,96" fill="#FFFFFF" stroke="#1E1612" stroke-width="2.2" stroke-linejoin="round"/>
           <polygon points="104,96 126,64 100,88" fill="#D9534F" stroke="#1E1612" stroke-width="1.8" stroke-linejoin="round"/>
         </g>
 
         <!-- Right: Check & Smile Sticker -->
-        <g class="anim-check-pulse cut-shadow-sm">
+        <g data-anim="checkPulse" data-pivot="274,128">
           <circle cx="274" cy="128" r="36" fill="#2A9D6F" stroke="#1E1612" stroke-width="3"/>
           <path d="M256 128 L269 141 L293 113" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
         </g>
-        <g class="anim-twinkle">
+        <g data-anim="twinkle" data-pivot="302,86">
           <circle cx="302" cy="86" r="6" fill="#F4B93B" stroke="#1E1612" stroke-width="1.6"/>
         </g>
         <text x="274" y="204" text-anchor="middle" font-size="14" font-weight="900" fill="#1E1612">即時回饋</text>
@@ -1558,7 +1554,7 @@ body.show-notes .notes-bar { display: block; }
         <rect x="8" y="8" width="324" height="220" rx="18" fill="#FFF8EC" stroke="#1E1612" stroke-width="2.5"/>
         <!-- Spring -->
         <rect x="24" y="24" width="138" height="88" rx="14" fill="#FFE7EE" stroke="#1E1612" stroke-width="2.5"/>
-        <g class="anim-petal">
+        <g data-anim="petal" data-pivot="57,65">
           <ellipse cx="52" cy="56" rx="10" ry="6" fill="#FF85A1" stroke="#1E1612" stroke-width="2"/>
           <ellipse cx="62" cy="74" rx="8" ry="4.5" fill="#FF9EBB" stroke="#1E1612" stroke-width="1.8"/>
         </g>
@@ -1567,7 +1563,7 @@ body.show-notes .notes-bar { display: block; }
 
         <!-- Summer -->
         <rect x="178" y="24" width="138" height="88" rx="14" fill="#FFF6D6" stroke="#1E1612" stroke-width="2.5"/>
-        <g class="anim-spin" style="transform-origin:209px 66px">
+        <g data-anim="spin" data-pivot="209,66" data-speed="24">
           <polygon points="209,43 214,53 226,51 221,61 231,66 221,71 226,81 214,79 209,89 204,79 192,81 197,71 187,66 197,61 192,51 204,53" fill="#F4B93B" stroke="#1E1612" stroke-width="2" stroke-linejoin="round"/>
         </g>
         <circle cx="209" cy="66" r="8.5" fill="#FFE07D" stroke="#1E1612" stroke-width="1.8"/>
@@ -1576,7 +1572,7 @@ body.show-notes .notes-bar { display: block; }
 
         <!-- Autumn -->
         <rect x="24" y="124" width="138" height="88" rx="14" fill="#FFEDE0" stroke="#1E1612" stroke-width="2.5"/>
-        <g class="anim-sway-top">
+        <g data-anim="sway" data-pivot="57,147" data-amp="9" data-dur="3.4">
           <path d="M55 147 L62 157 L74 156 L66 166 L71 178 L57 173 L45 180 L48 166 L40 157 L50 157 Z" fill="#E86F35" stroke="#1E1612" stroke-width="2" stroke-linejoin="round"/>
         </g>
         <text x="118" y="164" text-anchor="middle" font-size="22" font-weight="900" fill="#1E1612">秋</text>
@@ -1584,7 +1580,7 @@ body.show-notes .notes-bar { display: block; }
 
         <!-- Winter -->
         <rect x="178" y="124" width="138" height="88" rx="14" fill="#E6F4FF" stroke="#1E1612" stroke-width="2.5"/>
-        <g class="anim-spin-rev" style="transform-origin:209px 168px">
+        <g data-anim="spin" data-pivot="209,168" data-speed="-18">
           <line x1="209" y1="149" x2="209" y2="187" stroke="#1D70D6" stroke-width="4" stroke-linecap="round"/>
           <line x1="192" y1="158" x2="226" y2="178" stroke="#1D70D6" stroke-width="4" stroke-linecap="round"/>
           <line x1="192" y1="178" x2="226" y2="158" stroke="#1D70D6" stroke-width="4" stroke-linecap="round"/>
@@ -1600,36 +1596,31 @@ body.show-notes .notes-bar { display: block; }
       caption: '180° 大轉彎 · 分段創作不撞稿',
       svg: `<svg viewBox="0 0 340 236" aria-hidden="true">
         <rect x="8" y="8" width="324" height="220" rx="18" fill="#FFF8EC" stroke="#1E1612" stroke-width="2.5"/>
-        <!-- Cute paper-cut elephant -->
+        <!-- Cute paper-cut elephant (static base) -->
         <g class="cut-shadow">
-          <!-- Body -->
           <rect x="34" y="114" width="96" height="68" rx="30" fill="#74B2F5" stroke="#1E1612" stroke-width="2.8"/>
-          <!-- Legs -->
           <rect x="46" y="166" width="22" height="28" rx="7" fill="#5A9BE6" stroke="#1E1612" stroke-width="2.5"/>
           <rect x="96" y="166" width="22" height="28" rx="7" fill="#5A9BE6" stroke="#1E1612" stroke-width="2.5"/>
-          <!-- Head -->
           <circle cx="116" cy="112" r="36" fill="#74B2F5" stroke="#1E1612" stroke-width="2.8"/>
-          <!-- Trunk -->
           <path d="M142 118 Q166 118, 166 146 Q166 164, 152 162" fill="none" stroke="#1E1612" stroke-width="14" stroke-linecap="round"/>
           <path d="M142 118 Q166 118, 166 146 Q166 164, 152 162" fill="none" stroke="#74B2F5" stroke-width="9" stroke-linecap="round"/>
-          <!-- Animated flapping ear -->
-          <g class="anim-ear">
-            <ellipse cx="86" cy="108" rx="22" ry="30" fill="#FF9EBB" stroke="#1E1612" stroke-width="2.5"/>
-            <ellipse cx="86" cy="108" rx="12" ry="18" fill="#FFC9D9"/>
-          </g>
-          <!-- Eye -->
           <circle cx="128" cy="106" r="4" fill="#1E1612"/>
           <circle cx="129.5" cy="104.5" r="1.4" fill="#FFFFFF"/>
           <ellipse cx="124" cy="120" rx="6" ry="3.5" fill="#FF9EBB"/>
         </g>
+        <!-- Animated flapping ear (separate from drop-shadow group!) -->
+        <g data-anim="ear" data-pivot="94,96">
+          <ellipse cx="86" cy="108" rx="22" ry="30" fill="#FF9EBB" stroke="#1E1612" stroke-width="2.5"/>
+          <ellipse cx="86" cy="108" rx="12" ry="18" fill="#FFC9D9"/>
+        </g>
 
         <!-- Flipping 180° Story Twist Card -->
-        <g class="anim-flip-card cut-shadow-sm">
+        <g data-anim="flipCard" data-pivot="255,116">
           <rect x="196" y="42" width="118" height="148" rx="16" fill="#FFFFFF" stroke="#1E1612" stroke-width="3"/>
           <rect x="208" y="54" width="94" height="24" rx="12" fill="#D9534F" stroke="#1E1612" stroke-width="2"/>
           <text x="255" y="71" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">180° 轉折</text>
           <!-- Face A: Rain cloud -->
-          <g class="anim-rain">
+          <g data-anim="flipFaceA" opacity="1">
             <path d="M224 134 C224 120, 236 112, 248 114 C254 102, 272 100, 280 114 C290 114, 296 122, 294 134 Z" fill="#A9D6FF" stroke="#1E1612" stroke-width="2.5" stroke-linejoin="round"/>
             <line x1="238" y1="142" x2="232" y2="156" stroke="#1D70D6" stroke-width="4" stroke-linecap="round"/>
             <line x1="256" y1="142" x2="250" y2="156" stroke="#1D70D6" stroke-width="4" stroke-linecap="round"/>
@@ -1637,7 +1628,7 @@ body.show-notes .notes-bar { display: block; }
             <text x="255" y="178" text-anchor="middle" font-size="13.5" font-weight="900" fill="#1555A6">原本：下雨天</text>
           </g>
           <!-- Face B: Bright Rainbow -->
-          <g class="anim-rainbow">
+          <g data-anim="flipFaceB" opacity="0">
             <path d="M214 148 A41 41 0 0 1 296 148" fill="none" stroke="#D9534F" stroke-width="7" stroke-linecap="round"/>
             <path d="M223 148 A32 32 0 0 1 287 148" fill="none" stroke="#F4B93B" stroke-width="7" stroke-linecap="round"/>
             <path d="M232 148 A23 23 0 0 1 278 148" fill="none" stroke="#2A9D6F" stroke-width="7" stroke-linecap="round"/>
@@ -1652,28 +1643,26 @@ body.show-notes .notes-bar { display: block; }
       <svg viewBox="0 0 320 220" aria-hidden="true">
         <rect x="8" y="8" width="304" height="204" rx="18" fill="#FFF8EC" stroke="#1E1612" stroke-width="2.5" stroke-dasharray="7 6"/>
         <!-- Cloud left & sun right -->
-        <g class="anim-drift-alt">
+        <g data-anim="drift" data-amp="-10" data-dur="6.4">
           <path d="M34 62 C34 50, 44 44, 54 46 C60 36, 74 36, 80 46 C90 46, 96 52, 94 62 Z" fill="#FFFFFF" stroke="#1E1612" stroke-width="2" stroke-linejoin="round"/>
         </g>
-        <g class="anim-spin" style="transform-origin:266px 56px">
+        <g data-anim="spin" data-pivot="266,56" data-speed="24">
           <polygon points="266,30 271,41 284,39 279,50 290,56 279,62 284,73 271,71 266,82 261,71 248,73 253,62 242,56 253,50 248,39 261,41" fill="#F4B93B" stroke="#1E1612" stroke-width="2" stroke-linejoin="round"/>
         </g>
         <circle cx="266" cy="56" r="10" fill="#FFE07D" stroke="#1E1612" stroke-width="1.8"/>
         <!-- Swaying real-life tree cleanly on far right side -->
-        <g class="anim-sway">
+        <g data-anim="sway" data-pivot="272,196" data-amp="4" data-dur="3.6">
           <rect x="266" y="148" width="12" height="48" rx="4" fill="#8C5A3C" stroke="#1E1612" stroke-width="2"/>
           <circle cx="272" cy="134" r="24" fill="#2A9D6F" stroke="#1E1612" stroke-width="2.5"/>
           <circle cx="260" cy="138" r="13" fill="#63C79B" stroke="#1E1612" stroke-width="2"/>
         </g>
         <!-- Fulcrum triangle -->
         <polygon points="128,196 154,154 180,196" fill="#F4B93B" stroke="#1E1612" stroke-width="3" stroke-linejoin="round"/>
-        <!-- Seesaw plank (narrower, clearly separate from tree!) -->
-        <g class="anim-seesaw">
+        <!-- Seesaw plank -->
+        <g data-anim="seesaw" data-pivot="154,154">
           <rect x="28" y="146" width="204" height="15" rx="7.5" fill="#E86F35" stroke="#1E1612" stroke-width="2.6"/>
-          <!-- Small AI lever block (left, longer arm!) -->
           <rect x="38" y="106" width="42" height="40" rx="10" fill="#1D70D6" stroke="#1E1612" stroke-width="2.5"/>
           <text x="59" y="132" text-anchor="middle" font-size="15.5" font-weight="900" fill="#FFFFFF">AI</text>
-          <!-- Stack of repetitive paper sheets lifted on right -->
           <rect x="164" y="134" width="58" height="12" rx="3" fill="#FFFFFF" stroke="#1E1612" stroke-width="2"/>
           <rect x="168" y="122" width="58" height="12" rx="3" fill="#FFE7EE" stroke="#1E1612" stroke-width="2"/>
           <rect x="162" y="110" width="58" height="12" rx="3" fill="#E8F3FF" stroke="#1E1612" stroke-width="2"/>
@@ -1681,15 +1670,15 @@ body.show-notes .notes-bar { display: block; }
         </g>
       </svg>`,
 
-    // Slide 10: Bunting Flags + Rising Hot-Air Balloons
+    // Slide 10: Split SVGs (Hills + Bunting + Balloons) so Portrait stays Crisp!
     endingDeco: `
       <div class="paper-deco" aria-hidden="true">
-        <svg viewBox="0 0 1280 720" preserveAspectRatio="none">
-          <!-- Bottom hills -->
+        <svg class="hills-svg" viewBox="0 0 1280 720" preserveAspectRatio="none">
           <path d="M0 620 Q280 562, 640 628 T1280 606 L1280 720 L0 720 Z" fill="#63C79B"/>
           <path d="M0 662 Q340 622, 700 676 T1280 650 L1280 720 L0 720 Z" fill="#2A9D6F"/>
-          <!-- Swaying triangular paper bunting across top -->
-          <g class="anim-bunting">
+        </svg>
+        <svg class="bunting-svg" viewBox="0 0 1280 140" preserveAspectRatio="xMidYMin slice">
+          <g data-anim="sway" data-pivot="640,0" data-amp="1.5" data-dur="4.0">
             <path d="M-20,14 Q640,96 1300,14" fill="none" stroke="#1E1612" stroke-width="4"/>
             <polygon points="30,22 92,30 57,86" fill="#E86F35" stroke="#1E1612" stroke-width="2.5" stroke-linejoin="round"/>
             <polygon points="150,36 212,42 178,98" fill="#D9534F" stroke="#1E1612" stroke-width="2.5" stroke-linejoin="round"/>
@@ -1702,8 +1691,9 @@ body.show-notes .notes-bar { display: block; }
             <polygon points="1008,42 1070,36 1042,92" fill="#1D70D6" stroke="#1E1612" stroke-width="2.5" stroke-linejoin="round"/>
             <polygon points="1132,30 1194,22 1167,79" fill="#2A9D6F" stroke="#1E1612" stroke-width="2.5" stroke-linejoin="round"/>
           </g>
-          <!-- Left rising hot-air balloon -->
-          <g class="anim-balloon cut-shadow">
+        </svg>
+        <svg class="balloons-svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet">
+          <g data-anim="balloon" data-pivot="178,320" data-amp="16" data-dur="4.6">
             <line x1="162" y1="354" x2="152" y2="392" stroke="#1E1612" stroke-width="2.5"/>
             <line x1="194" y1="354" x2="204" y2="392" stroke="#1E1612" stroke-width="2.5"/>
             <rect x="150" y="390" width="56" height="36" rx="6" fill="#B57B4C" stroke="#1E1612" stroke-width="2.8"/>
@@ -1711,8 +1701,7 @@ body.show-notes .notes-bar { display: block; }
             <ellipse cx="178" cy="278" rx="44" ry="85" fill="#F4B93B" stroke="#1E1612" stroke-width="2.5"/>
             <ellipse cx="178" cy="278" rx="18" ry="84" fill="#FFFFFF" stroke="#1E1612" stroke-width="2"/>
           </g>
-          <!-- Right rising hot-air balloon -->
-          <g class="anim-balloon-d cut-shadow">
+          <g data-anim="balloon" data-pivot="1101,280" data-amp="14" data-dur="5.2" data-phase="1.5">
             <line x1="1086" y1="314" x2="1078" y2="348" stroke="#1E1612" stroke-width="2.5"/>
             <line x1="1116" y1="314" x2="1124" y2="348" stroke="#1E1612" stroke-width="2.5"/>
             <rect x="1074" y="346" width="54" height="34" rx="6" fill="#B57B4C" stroke="#1E1612" stroke-width="2.8"/>
@@ -1723,37 +1712,6 @@ body.show-notes .notes-bar { display: block; }
         </svg>
       </div>`
   };
-
-  // Slide 03 congruent rotating triangle with exact matching legs (120×120)
-  VISUALS.triRotate.svg = `<svg viewBox="0 0 340 236" aria-hidden="true">
-    <rect x="8" y="8" width="324" height="220" rx="18" fill="#FFF8EC" stroke="#1E1612" stroke-width="2.5"/>
-    <!-- Fixed dashed congruent right triangle template -->
-    <polygon points="36,192 36,72 156,192" fill="#E8F3FF" stroke="#1D70D6" stroke-width="3.5" stroke-dasharray="9 6" stroke-linejoin="round"/>
-    <circle cx="36" cy="72" r="7" fill="#FFFFFF" stroke="#D9534F" stroke-width="2.5"/>
-    <circle cx="36" cy="192" r="7" fill="#FFFFFF" stroke="#F4B93B" stroke-width="2.5"/>
-    <circle cx="156" cy="192" r="7" fill="#FFFFFF" stroke="#2A9D6F" stroke-width="2.5"/>
-    <text x="96" y="214" text-anchor="middle" font-size="13" font-weight="900" fill="#1555A6">底圖（固定）</text>
-    <!-- Curved rotation arrow from right triangle to template -->
-    <path d="M238 66 C214 34, 154 28, 118 52" fill="none" stroke="#E86F35" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="6 5"/>
-    <polygon points="108,58 124,57 116,44" fill="#E86F35"/>
-    <rect x="150" y="16" width="56" height="24" rx="12" fill="#E86F35" stroke="#1E1612" stroke-width="2"/>
-    <text x="178" y="33" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">90°</text>
-    <!-- Animated rotating triangle: exact same legs (120, 120); rotate(+90°) around (308,192) then translate(-272,0) lands pixel-perfect on template! -->
-    <g class="anim-tri-overlap cut-shadow">
-      <polygon points="188,192 308,192 308,72" fill="#1D70D6" fill-opacity="0.88" stroke="#1E1612" stroke-width="3" stroke-linejoin="round"/>
-      <circle cx="188" cy="192" r="7.5" fill="#D9534F" stroke="#1E1612" stroke-width="2"/>
-      <circle cx="308" cy="192" r="7.5" fill="#F4B93B" stroke="#1E1612" stroke-width="2"/>
-      <circle cx="308" cy="72" r="7.5" fill="#6CE0AE" stroke="#1E1612" stroke-width="2"/>
-    </g>
-    <text x="248" y="214" text-anchor="middle" font-size="13" font-weight="900" fill="#1E1612">移動三角形</text>
-    <!-- Golden paper stars pop when overlapped -->
-    <g class="anim-star-pop">
-      <polygon points="118,86 122,96 134,98 124,106 126,118 116,110 106,116 110,104 102,96 112,96" fill="#F4B93B" stroke="#1E1612" stroke-width="1.8" stroke-linejoin="round"/>
-    </g>
-    <g class="anim-star-pop">
-      <polygon points="58,52 61,59 69,60 63,65 64,73 58,68 51,72 54,64 49,59 55,59" fill="#E86F35" stroke="#1E1612" stroke-width="1.5" stroke-linejoin="round"/>
-    </g>
-  </svg>`;
 
   // ===== 10 Pure Slides Matching User's Exact Content =====
   const SLIDES = [
@@ -2211,6 +2169,174 @@ body.show-notes .notes-bar { display: block; }
       </section>`;
   }
 
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const canFs = Boolean(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
+  const portraitMq = window.matchMedia('(orientation: portrait) and (max-width: 1024px)');
+  const coarseMq = window.matchMedia('(pointer: coarse)');
+
+  let animEnabled = true;
+  let animRafId = null;
+  let animStart = performance.now();
+
+  function easeInOut(u) {
+    return u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+  }
+  function pivotPair(el) {
+    const p = (el.dataset.pivot || '0,0').split(',').map(Number);
+    return [p[0] || 0, p[1] || 0];
+  }
+  function scaleAround(cx, cy, sx, sy) {
+    return `translate(${cx},${cy}) scale(${sx.toFixed(3)},${sy.toFixed(3)}) translate(${-cx},${-cy})`;
+  }
+
+  // rAF-driven SVG animation loop — bypasses iPadOS Safari filter+scale+fill-box bugs completely
+  function applyAnimFrame(t) {
+    const activeSlide = $('.slide.active', $('#stageWrap'));
+    if (!activeSlide) return;
+    $$('[data-anim]', activeSlide).forEach(el => {
+      const kind = el.dataset.anim;
+      const [cx, cy] = pivotPair(el);
+      const amp = Number(el.dataset.amp || 10);
+      const dur = Number(el.dataset.dur || 4);
+      const phase = Number(el.dataset.phase || 0);
+      const w = Math.PI * 2 / dur;
+
+      if (kind === 'spin') {
+        const speed = Number(el.dataset.speed || 24);
+        const deg = (t * speed) % 360;
+        el.setAttribute('transform', `rotate(${deg.toFixed(2)},${cx},${cy})`);
+      } else if (kind === 'drift') {
+        const x = (0.5 - 0.5 * Math.cos(t * w + phase)) * amp;
+        el.setAttribute('transform', `translate(${x.toFixed(2)},0)`);
+      } else if (kind === 'float') {
+        const y = -Math.sin(t * w + phase) * amp;
+        el.setAttribute('transform', `translate(0,${y.toFixed(2)})`);
+      } else if (kind === 'sway') {
+        const deg = Math.sin(t * w + phase) * amp;
+        el.setAttribute('transform', `rotate(${deg.toFixed(2)},${cx},${cy})`);
+      } else if (kind === 'plane') {
+        const u = 0.5 - 0.5 * Math.cos(t * w);
+        const x = u * 24;
+        const y = -Math.sin(u * Math.PI) * 18;
+        const deg = -6 - Math.sin(u * Math.PI) * 10;
+        el.setAttribute('transform', `translate(${x.toFixed(2)},${y.toFixed(2)}) rotate(${deg.toFixed(2)},${cx},${cy})`);
+      } else if (kind === 'scissorTop') {
+        const deg = -10 - (0.5 - 0.5 * Math.cos(t * Math.PI * 2 / 1.7)) * 18;
+        el.setAttribute('transform', `rotate(${deg.toFixed(2)},${cx},${cy})`);
+      } else if (kind === 'scissorBot') {
+        const deg = 10 + (0.5 - 0.5 * Math.cos(t * Math.PI * 2 / 1.7)) * 18;
+        el.setAttribute('transform', `rotate(${deg.toFixed(2)},${cx},${cy})`);
+      } else if (kind === 'popA') {
+        const u = 0.5 - 0.5 * Math.cos(t * Math.PI * 2 / 2.8);
+        const x = u * 14, y = -u * 16, deg = -6 + u * 16, s = 1 + u * 0.08;
+        el.setAttribute('transform', `translate(${x.toFixed(2)},${y.toFixed(2)}) rotate(${deg.toFixed(2)},${cx},${cy}) ${scaleAround(cx, cy, s, s)}`);
+      } else if (kind === 'popB') {
+        const u = 0.5 - 0.5 * Math.cos(t * Math.PI * 2 / 3.1 + 0.8);
+        const x = u * 18, y = u * 9, deg = 8 - u * 16, s = 1 + u * 0.06;
+        el.setAttribute('transform', `translate(${x.toFixed(2)},${y.toFixed(2)}) rotate(${deg.toFixed(2)},${cx},${cy}) ${scaleAround(cx, cy, s, s)}`);
+      } else if (kind === 'triOverlap' || kind === 'starPop') {
+        // 5.4s cycle: 0→14% rest, 14→44% move+rotate, 44→76% overlapped, 76→94% return, 94→100% rest
+        const f = (t % 5.4) / 5.4;
+        let p = 0;
+        if (f >= 0.14 && f < 0.44) p = easeInOut((f - 0.14) / 0.30);
+        else if (f >= 0.44 && f <= 0.76) p = 1;
+        else if (f > 0.76 && f < 0.94) p = 1 - easeInOut((f - 0.76) / 0.18);
+        if (kind === 'triOverlap') {
+          el.setAttribute('transform', `translate(${(-272 * p).toFixed(2)},0) rotate(${(90 * p).toFixed(2)},308,192)`);
+        } else {
+          const sp = Math.max(0, Math.min(1, (p - 0.72) / 0.28));
+          const s = 0.4 + sp * 0.72;
+          const op = 0.15 + sp * 0.85;
+          el.setAttribute('opacity', op.toFixed(2));
+          el.setAttribute('transform', `rotate(${(sp * 18).toFixed(1)},${cx},${cy}) ${scaleAround(cx, cy, s, s)}`);
+        }
+      } else if (kind === 'mirrorL') {
+        const u = 0.5 - 0.5 * Math.cos(t * Math.PI * 2 / 3.2);
+        const sx = 1 - u * 0.08, y = -u * 3.5;
+        el.setAttribute('transform', `translate(0,${y.toFixed(2)}) ${scaleAround(cx, cy, sx, 1)}`);
+      } else if (kind === 'mirrorR') {
+        const f = (t % 4.2) / 4.2;
+        let sx = 1;
+        if (f >= 0.18 && f < 0.48) sx = 1 - 2 * easeInOut((f - 0.18) / 0.30);
+        else if (f >= 0.48 && f <= 0.68) sx = -1;
+        else if (f > 0.68 && f < 0.92) sx = -1 + 2 * easeInOut((f - 0.68) / 0.24);
+        if (Math.abs(sx) < 0.06) sx = sx < 0 ? -0.06 : 0.06;
+        el.setAttribute('transform', scaleAround(cx, cy, sx, 1));
+      } else if (kind === 'twinkle') {
+        const u = 0.5 - 0.5 * Math.cos(t * Math.PI * 2 / 2.4 + phase);
+        const s = 0.82 + u * 0.36;
+        el.setAttribute('opacity', (0.7 + u * 0.3).toFixed(2));
+        el.setAttribute('transform', `rotate(${(u * 20).toFixed(1)},${cx},${cy}) ${scaleAround(cx, cy, s, s)}`);
+      } else if (kind === 'bubble') {
+        const u = 0.5 - 0.5 * Math.cos(t * Math.PI * 2 / 3.1 + phase);
+        const y = -u * 7, s = 1 + u * 0.06;
+        el.setAttribute('transform', `translate(0,${y.toFixed(2)}) ${scaleAround(cx, cy, s, s)}`);
+      } else if (kind === 'pencil') {
+        const f = (t % 3.6) / 3.6;
+        const x = Math.sin(f * Math.PI * 2) * 16 + 10;
+        const y = Math.sin(f * Math.PI * 4) * 3;
+        const deg = -14 + Math.cos(f * Math.PI * 2) * 6;
+        el.setAttribute('transform', `translate(${x.toFixed(2)},${y.toFixed(2)}) rotate(${deg.toFixed(2)},${cx},${cy})`);
+      } else if (kind === 'planeSend') {
+        const f = (t % 3.8) / 3.8;
+        const u = easeInOut(f < 0.82 ? f / 0.82 : 1 - (f - 0.82) / 0.18);
+        const x = -6 + u * 62;
+        const y = 4 - Math.sin(u * Math.PI) * 24;
+        const deg = -10 + u * 8 - Math.sin(u * Math.PI) * 12;
+        el.setAttribute('transform', `translate(${x.toFixed(2)},${y.toFixed(2)}) rotate(${deg.toFixed(2)},${cx},${cy})`);
+      } else if (kind === 'checkPulse') {
+        const u = Math.max(0, Math.sin((t % 3.8) / 3.8 * Math.PI * 2 - 1.2));
+        const s = 0.96 + u * 0.12;
+        el.setAttribute('transform', scaleAround(cx, cy, s, s));
+      } else if (kind === 'petal') {
+        const u = 0.5 - 0.5 * Math.cos(t * Math.PI * 2 / 3.4);
+        const x = u * 10, y = -4 + u * 16, deg = -10 + u * 34;
+        el.setAttribute('transform', `translate(${x.toFixed(2)},${y.toFixed(2)}) rotate(${deg.toFixed(2)},${cx},${cy})`);
+      } else if (kind === 'ear') {
+        const u = Math.sin(t * Math.PI * 2 / 2.6);
+        const deg = u * 14 - 4;
+        el.setAttribute('transform', `rotate(${deg.toFixed(2)},${cx},${cy})`);
+      } else if (kind === 'flipCard' || kind === 'flipFaceA' || kind === 'flipFaceB') {
+        const f = (t % 4.8) / 4.8;
+        if (kind === 'flipCard') {
+          let sx = 1;
+          if (f >= 0.38 && f < 0.48) sx = Math.max(0.06, 1 - (f - 0.38) / 0.10);
+          else if (f >= 0.48 && f < 0.58) sx = Math.max(0.06, (f - 0.48) / 0.10);
+          else if (f >= 0.86 && f < 0.93) sx = Math.max(0.06, 1 - (f - 0.86) / 0.07);
+          else if (f >= 0.93) sx = Math.max(0.06, (f - 0.93) / 0.07);
+          el.setAttribute('transform', scaleAround(cx, cy, sx, 1));
+        } else {
+          const showB = (f >= 0.48 && f < 0.93);
+          el.setAttribute('opacity', kind === 'flipFaceB' ? (showB ? '1' : '0') : (showB ? '0' : '1'));
+        }
+      } else if (kind === 'seesaw') {
+        const deg = -6 + (0.5 - 0.5 * Math.cos(t * Math.PI * 2 / 4.4)) * 10;
+        el.setAttribute('transform', `rotate(${deg.toFixed(2)},${cx},${cy})`);
+      } else if (kind === 'balloon') {
+        const u = 0.5 - 0.5 * Math.cos(t * w + phase);
+        const y = -u * amp;
+        const deg = -2.2 + u * 4.4;
+        el.setAttribute('transform', `translate(0,${y.toFixed(2)}) rotate(${deg.toFixed(2)},${cx},${cy})`);
+      }
+    });
+  }
+
+  function tickAnim(now) {
+    if (!animEnabled) { animRafId = null; return; }
+    applyAnimFrame((now - animStart) / 1000);
+    animRafId = requestAnimationFrame(tickAnim);
+  }
+  function startAnimLoop() {
+    if (animRafId !== null || !animEnabled) return;
+    animStart = performance.now();
+    animRafId = requestAnimationFrame(tickAnim);
+  }
+  function stopAnimLoop() {
+    if (animRafId !== null) { cancelAnimationFrame(animRafId); animRafId = null; }
+    applyAnimFrame(0);
+  }
+
   function buildDeck() {
     $('#stageWrap').innerHTML = SLIDES.map((s, i) => (s.tool ? renderToolSlide(i, s.tool) : s.render())).join('') +
       '<div class="notes-bar" id="notesBar"></div>';
@@ -2224,13 +2350,21 @@ body.show-notes .notes-bar { display: block; }
 
     $('#btnMode').textContent = linkMode === 'local' ? '本機優先' : '線上版';
     if (!isLocalHost) $('#btnMode').style.display = 'none';
+    if (isIOS || !canFs) $('#btnFs').style.display = 'none';
+    $('#btnAnim').classList.toggle('on', animEnabled);
+    document.body.classList.toggle('anim-off', !animEnabled);
     showSlide(current);
+    startAnimLoop();
   }
 
   function showSlide(idx) {
     current = Math.max(0, Math.min(SLIDES.length - 1, idx));
-    $$('.slide', $('#stageWrap')).forEach((el, i) => el.classList.toggle('active', i === current));
-    $('#slideCounter').textContent = `${String(current + 1).padStart(2, '0')} / ${String(SLIDES.length).padStart(2, '0')}`;
+    $$('.slide', $('#stageWrap')).forEach((el, i) => {
+      const on = i === current;
+      el.classList.toggle('active', on);
+      if (on) el.scrollTop = 0;
+    });
+    $('#slideCounterBtn').textContent = `${String(current + 1).padStart(2, '0')} / ${String(SLIDES.length).padStart(2, '0')}`;
     $('#btnPrev').disabled = current === 0;
     $('#btnNext').disabled = current === SLIDES.length - 1;
     $('#dockProgress').style.width = `${((current + 1) / SLIDES.length) * 100}%`;
@@ -2241,11 +2375,19 @@ body.show-notes .notes-bar { display: block; }
 
     const noteText = SLIDES[current].tool ? SLIDES[current].tool.note : SLIDES[current].note;
     $('#notesBar').innerHTML = `<strong>講者提示（第 ${current + 1} 頁）：</strong>${esc(noteText)}`;
+
+    applyAnimFrame(animEnabled ? (performance.now() - animStart) / 1000 : 0);
   }
 
   function fitStage() {
+    if (portraitMq.matches) {
+      $('#stageWrap').style.transform = '';
+      return;
+    }
     const vp = $('#viewport');
-    const scale = Math.min(Math.max(320, vp.clientWidth - 20) / 1280, Math.max(200, vp.clientHeight - 16) / 720);
+    const padX = coarseMq.matches ? 10 : 20;
+    const padY = coarseMq.matches ? 8 : 16;
+    const scale = Math.min(Math.max(320, vp.clientWidth - padX) / 1280, Math.max(200, vp.clientHeight - padY) / 720);
     $('#stageWrap').style.transform = `scale(${scale.toFixed(4)})`;
   }
 
@@ -2403,7 +2545,16 @@ body.show-notes .notes-bar { display: block; }
   });
 
   $('#btnPrev').addEventListener('click', () => showSlide(current - 1));
+  $('#slideCounterBtn').addEventListener('click', () => toggleGrid());
   $('#btnNext').addEventListener('click', () => showSlide(current + 1));
+  $('#btnAnim').addEventListener('click', () => {
+    animEnabled = !animEnabled;
+    $('#btnAnim').classList.toggle('on', animEnabled);
+    document.body.classList.toggle('anim-off', !animEnabled);
+    if (animEnabled) startAnimLoop();
+    else stopAnimLoop();
+    showToast(animEnabled ? '剪紙動畫已開啟' : '剪紙動畫已暫停');
+  });
   $('#timerToggle').addEventListener('click', toggleTimer);
   $('#timerReset').addEventListener('click', () => { clearInterval(timerId); timerId = null; remaining = INITIAL_SEC; renderTimer(); });
   $('#btnNotes').addEventListener('click', () => {
@@ -2465,7 +2616,32 @@ body.show-notes .notes-bar { display: block; }
     else if (e.key.toLowerCase() === 'f') toggleFs();
   });
 
-  window.addEventListener('resize', () => { fitStage(); layoutSheet(); });
+  // Touch Swipe Navigation on iPad / Tablet
+  let swipeX = 0, swipeY = 0, swipeActive = false;
+  $('#viewport').addEventListener('touchstart', e => {
+    const anyModal = $('#previewModal').classList.contains('open') ||
+                     $('#qrModal').classList.contains('open') ||
+                     $('#gridModal').classList.contains('open');
+    if (anyModal || e.touches.length !== 1) { swipeActive = false; return; }
+    swipeX = e.touches[0].clientX;
+    swipeY = e.touches[0].clientY;
+    swipeActive = true;
+  }, { passive: true });
+  $('#viewport').addEventListener('touchend', e => {
+    if (!swipeActive || e.changedTouches.length !== 1) return;
+    swipeActive = false;
+    const dx = e.changedTouches[0].clientX - swipeX;
+    const dy = e.changedTouches[0].clientY - swipeY;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0 && current < SLIDES.length - 1) showSlide(current + 1);
+      else if (dx > 0 && current > 0) showSlide(current - 1);
+    }
+  }, { passive: true });
+
+  const handleViewportChange = () => { fitStage(); layoutSheet(); };
+  window.addEventListener('resize', handleViewportChange);
+  window.addEventListener('orientationchange', handleViewportChange);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', handleViewportChange);
   buildDeck();
   renderTimer();
   fitStage();
