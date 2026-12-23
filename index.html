@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=5,user-scalable=yes,viewport-fit=cover">
 <title>數位融入教學分享｜潮和國小 402 班</title>
 <style>
 :root {
@@ -72,7 +72,7 @@ button, a, .part-card, .end-qr-card, .qr-pedestal, .grid-card {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  touch-action: pan-y;
+  touch-action: auto;
 }
 .stage-wrap {
   width: 1280px;
@@ -883,6 +883,8 @@ body.show-notes .notes-bar { display: block; }
   width: 100%;
   background: #4A3728;
   overflow: auto;
+  touch-action: auto;
+  -webkit-overflow-scrolling: touch;
   display: none;
   align-items: flex-start;
   justify-content: center;
@@ -2616,19 +2618,23 @@ body.show-notes .notes-bar { display: block; }
     else if (e.key.toLowerCase() === 'f') toggleFs();
   });
 
-  // Touch Swipe Navigation on iPad / Tablet
+  // Touch Swipe Navigation on iPad / Tablet (never interferes with pinch-zoom)
+  const isPinchZoomed = () => Boolean(window.visualViewport && window.visualViewport.scale > 1.05);
   let swipeX = 0, swipeY = 0, swipeActive = false;
   $('#viewport').addEventListener('touchstart', e => {
     const anyModal = $('#previewModal').classList.contains('open') ||
                      $('#qrModal').classList.contains('open') ||
                      $('#gridModal').classList.contains('open');
-    if (anyModal || e.touches.length !== 1) { swipeActive = false; return; }
+    if (anyModal || e.touches.length !== 1 || isPinchZoomed()) { swipeActive = false; return; }
     swipeX = e.touches[0].clientX;
     swipeY = e.touches[0].clientY;
     swipeActive = true;
   }, { passive: true });
+  $('#viewport').addEventListener('touchmove', e => {
+    if (e.touches.length > 1) swipeActive = false;
+  }, { passive: true });
   $('#viewport').addEventListener('touchend', e => {
-    if (!swipeActive || e.changedTouches.length !== 1) return;
+    if (!swipeActive || isPinchZoomed() || e.changedTouches.length !== 1) return;
     swipeActive = false;
     const dx = e.changedTouches[0].clientX - swipeX;
     const dy = e.changedTouches[0].clientY - swipeY;
@@ -2638,7 +2644,11 @@ body.show-notes .notes-bar { display: block; }
     }
   }, { passive: true });
 
-  const handleViewportChange = () => { fitStage(); layoutSheet(); };
+  const handleViewportChange = () => {
+    if (isPinchZoomed()) return;
+    fitStage();
+    layoutSheet();
+  };
   window.addEventListener('resize', handleViewportChange);
   window.addEventListener('orientationchange', handleViewportChange);
   if (window.visualViewport) window.visualViewport.addEventListener('resize', handleViewportChange);
